@@ -91,11 +91,25 @@ auto-open=false
 
 ## Air vents
 
-An air vent adds two important capabilities to an airlock. The first is the ability for the airlock to detect and react to leaks, which can be an important failsafe. The second is the ability to remove the air within the airlock, allowing the airlock to operate without loss of air. It is not necessary to configure the actions of the air vent, and there is no configuration other than the airlock name.
+An air vent adds two important capabilities to an airlock. The first is the ability for the airlock to detect and react to leaks, which can be an important failsafe. The second is the ability to remove the air within the airlock, allowing the airlock to operate without loss of air. It is not necessary to configure the actions of the air vent. If required, the `RemainActive` setting can be configured to `always`, `high`, `low` or `never`.
+
+If set to `low`, the air vent will remain enabled on depressurise after the airlock has cycled to low. This can be used to refill depleted oxygen tanks from the outside atmosphere.
+
+If set to `high`, the air vent will remain enabled after the airlock has cycled to high. This is useful in a small ship or station, where the airlock vent will double up as the main cabin vent.
+
+If set to `always`, the air vent will remain activ in both the cases given above.
+
+Setting `RemainActive` to `never` is the same as not configuring it.
+
+```ini
+[Airlock]
+airlock=Main Dock
+remainactive=high
+```
 
 ## Oxygen tanks
 
-An oxygen tank is required for a vent to effectively depressurise an airlock. Ther eis no requirement for a tank to be configured as part of the airlock, but if one is, the airlock can stop pressurising early if it knows that the tank is empty, or stop depressurizing early if it knows that the tank is full. This allows the airlock to operate in a lossy fashion if necessary.
+An oxygen tank is required for a vent to effectively depressurise an airlock. There is no requirement for a tank to be configured as part of the airlock, but if one is, the airlock can stop pressurising early if it knows that the tank is empty, or stop depressurizing early if it knows that the tank is full. This allows the airlock to operate in a lossy fashion if necessary.
 
 Because an oxygen tank can comfortably service many airlocks, we can use the alternative plural configuration for specifying more than one airlock.
 
